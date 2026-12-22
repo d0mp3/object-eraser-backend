@@ -1,0 +1,30 @@
+# Blueprint Render (gratis, tanpa kartu). Deploy: render.com > New > Blueprint,
+# arahkan ke repo ini. Repo cukup berisi 2 file: server.py + render.yaml
+# (server hanya memakai pustaka standar Python, tanpa Dockerfile).
+# REPLICATE_API_TOKEN diisi manual di dashboard Render (sync: false =
+# tidak disimpan di repo) dan boleh dikosongkan dulu saat deploy pertama:
+# /health tetap jalan dengan ai_ready=false sampai token diisi.
+services:
+  - type: web
+    name: object-eraser-backend
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: python3 -m py_compile server.py
+    startCommand: python3 server.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: REPLICATE_API_TOKEN
+        sync: false
+      - key: APP_SHARED_SECRET
+        generateValue: true
+      - key: DAILY_QUOTA
+        value: "5"
+      - key: GLOBAL_DAILY_CAP
+        value: "200"
+      - key: RATE_LIMIT_PER_MIN
+        value: "10"
+      - key: QUOTA_FILE
+        value: /tmp/quota.json
