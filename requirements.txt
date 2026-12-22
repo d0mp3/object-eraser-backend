@@ -1,0 +1,2 @@
+# Backend hanya memakai pustaka standar Python, tidak ada dependensi.
+# File ini penanda agar Railway/Nixpacks mengenali proyek Python.
