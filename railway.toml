@@ -1,0 +1,7 @@
+[build]
+builder = "NIXPACKS"
+
+[deploy]
+startCommand = "python3 server.py"
+healthcheckPath = "/health"
+restartPolicyType = "ON_FAILURE"
